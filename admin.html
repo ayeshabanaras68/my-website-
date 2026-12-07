@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VEXORA Admin</title>
+<style>body{font-family:sans-serif;background:#f5f5f5;padding:20px} .box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto} input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px} button{width:100%;padding:13px;background:black;color:white;border:none;border-radius:10px;font-weight:bold} .item{background:#eee;padding:10px;border-radius:10px;margin-top:10px}</style></head>
+<body><div class="box"><h2>VEXORA - Admin Panel</h2><p>Yahan se naya product add karo</p>
+<input id="name" placeholder="Product Name - jaise Hoodie">
+<input id="price" placeholder="Price - jaise 2500">
+<input id="img" placeholder="Image Link paste karo">
+<button onclick="add()">Add Product</button><div id="list"></div>
+</div>
+<script>let p=JSON.parse(localStorage.getItem('vexora')||'[]');function show(){document.getElementById('list').innerHTML=p.map((x,i)=>'<div class="item">'+x.name+' - Rs '+x.price+' <button onclick="del('+i+')">Delete</button></div>').join('')}function add(){let n=document.getElementById('name').value;let pr=document.getElementById('price').value;let im=document.getElementById('img').value;if(!n||!pr){alert('Name aur Price likho');return} p.push({name:n,price:pr,img:im});localStorage.setItem('vexora',JSON.stringify(p));show();alert('Product Add Ho Gaya!')}function del(i){p.splice(i,1);localStorage.setItem('vexora',JSON.stringify(p));show()}show()</script></body></html>
